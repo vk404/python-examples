@@ -1,0 +1,31 @@
+[project]
+name = "python-examples"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "shared",
+    "projects/emoji-cipher",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["projects/*/tests"]
+pythonpath = [
+    "projects/emoji-cipher/src",
+    "projects/*/src"  # for future projects
+]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1",
+    "pytest-cov>=6.2.1",
+    "ruff>=0.12.9",
+]
